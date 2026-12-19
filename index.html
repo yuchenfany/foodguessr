@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodGuessr</title>
+<meta name="description" content="A geography game for hungry people. Look at a photo of a dish, then pick the country it comes from on the world map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="logo" aria-label="FoodGuessr">Food<span>Guessr</span></div>
+  <ol class="pips" id="pips" aria-label="Rounds"></ol>
+  <div class="score">
+    <span class="score-label">Score</span>
+    <output class="score-value" id="score">0</output>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="plate">
+    <figure class="photo">
+      <img id="photo" alt="Photo of the mystery dish" width="960" height="720">
+      <figcaption id="worth"></figcaption>
+    </figure>
+    <div class="panel" id="panel" aria-live="polite">
+      <p class="loading">Setting the table…</p>
+    </div>
+  </section>
+
+  <section class="mapwrap" aria-label="World map">
+    <svg id="map" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map. Click a country to pick it."></svg>
+    <div class="hover-name" id="hover-name" hidden></div>
+    <div class="zoomctl">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-reset" aria-label="Show whole world">⟲</button>
+    </div>
+    <form class="guessbar" id="guessbar" autocomplete="off">
+      <label class="sr-only" for="country-search">Country</label>
+      <input id="country-search" list="country-list" placeholder="Click the map or type a country" spellcheck="false">
+      <datalist id="country-list"></datalist>
+      <button type="submit" id="guess-btn" disabled>Guess</button>
+    </form>
+  </section>
+</main>
+
+<dialog class="results" id="results" aria-labelledby="results-title">
+  <p class="eyebrow">Final score</p>
+  <h2 id="results-title"></h2>
+  <p class="verdict" id="results-verdict"></p>
+  <ol class="recap" id="recap"></ol>
+  <p class="best" id="results-best"></p>
+  <button type="button" class="primary" id="play-again">Play again</button>
+</dialog>
+
+<footer class="foot">
+  Photos from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, credited after each round.
+  Map from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
+</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
