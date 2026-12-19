@@ -596,7 +596,7 @@
 
   // ---------- boot ----------
   const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
-  Promise.all([getJson('data/dishes.json'), getJson('vendor/countries-50m.json')])
+  Promise.all([getJson('data/dishes.json?v=202612182204'), getJson('vendor/countries-50m.json')])
     .then(([dishData, topology]) => {
       buildMap(topology);
       // Accept only countries the map knows; drop a dish if none are left.
