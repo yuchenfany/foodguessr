@@ -15,10 +15,24 @@
 <header class="bar">
   <div class="logo" aria-label="FoodGuessr">Food<span>Guessr</span></div>
   <ol class="pips" id="pips" aria-label="Rounds"></ol>
+  <div class="clock" id="clock" role="timer" aria-label="Time left" hidden>0:45</div>
   <div class="score">
     <span class="score-label">Score</span>
     <output class="score-value" id="score">0</output>
   </div>
+  <div class="best" id="best" hidden>
+    <span class="score-label">Best</span>
+    <span class="best-value" id="best-value">0</span>
+  </div>
+  <div class="toggles">
+    <button type="button" class="icon-btn" id="timer-toggle" aria-pressed="true" aria-label="Round timer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>
+    </button>
+    <button type="button" class="icon-btn" id="sound-toggle" aria-pressed="true" aria-label="Sound">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path></svg>
+    </button>
+  </div>
+  <div class="timebar" id="timebar" hidden><div class="timebar-fill" id="timebar-fill"></div></div>
 </header>
 
 <main class="stage">
@@ -54,12 +68,14 @@
   <h2 id="results-title"></h2>
   <p class="verdict" id="results-verdict"></p>
   <ol class="recap" id="recap"></ol>
-  <p class="best" id="results-best"></p>
+  <p class="results-best" id="results-best"></p>
   <button type="button" class="primary" id="play-again">Play again</button>
 </dialog>
 
+<canvas class="confetti" id="confetti" hidden></canvas>
+
 <footer class="foot">
-  Photos from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, credited after each round.
+  Photos are credited after each round.
   Map from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
 </footer>
 
